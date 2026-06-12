@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your CPF at 55 — What Really Happens</title>
+<style>
+  :root{
+    --paper:#f6f1e6;
+    --paper-deep:#efe7d6;
+    --ink:#1d352e;
+    --pine:#14302b;
+    --moss:#2e6e5e;
+    --sienna:#c2571f;
+    --gold:#a8862f;
+    --gold-soft:#e9dcb8;
+    --line:#cfc4a9;
+    --card:#fffdf6;
+    --shadow:0 2px 0 rgba(29,53,46,.08), 0 14px 34px -18px rgba(29,53,46,.35);
+    --serif:Constantia,"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --sans:Candara,Corbel,"Gill Sans","Trebuchet MS","Segoe UI",sans-serif;
+    --mono:Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    background:
+      radial-gradient(1200px 500px at 85% -5%, rgba(168,134,47,.10), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(46,110,94,.08), transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:19px;
+    line-height:1.55;
+  }
+  ::selection{background:var(--gold-soft)}
+
+  /* ---------- top nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,48,43,.97);
+    color:#f1ead7;
+    display:flex;align-items:center;gap:6px;
+    padding:10px 28px;flex-wrap:wrap;
+    box-shadow:0 6px 24px -12px rgba(20,48,43,.6);
+  }
+  nav .brand{font-family:var(--serif);font-size:17px;letter-spacing:.06em;margin-right:14px;white-space:nowrap}
+  nav .brand b{color:#e9c46a}
+  nav a{
+    color:#cfc4a9;text-decoration:none;font-size:14.5px;letter-spacing:.04em;
+    padding:5px 11px;border-radius:99px;border:1px solid transparent;white-space:nowrap;
+  }
+  nav a:hover{color:#fff;border-color:rgba(233,196,106,.5)}
+  nav a .n{font-family:var(--mono);color:#e9c46a;margin-right:5px;font-size:12.5px}
+
+  /* ---------- hero ---------- */
+  header{
+    position:relative;overflow:hidden;
+    padding:88px 8vw 72px;
+    border-bottom:3px double var(--line);
+  }
+  header .giant{
+    position:absolute;right:-1vw;top:-60px;
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(280px,38vw,560px);line-height:1;
+    color:transparent;
+    -webkit-text-stroke:2px rgba(168,134,47,.35);
+    user-select:none;pointer-events:none;
+    animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  header .kicker{
+    font-family:var(--mono);font-size:14px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--sienna);margin-bottom:18px;
+    animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  header h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(44px,6.2vw,86px);line-height:1.02;letter-spacing:-.015em;
+    max-width:13ch;color:var(--pine);
+    animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) both;
+  }
+  header h1 em{font-style:italic;color:var(--sienna)}
+  header .sub{
+    margin-top:26px;max-width:54ch;font-size:21px;color:#4a5e52;
+    animation:rise .9s .35s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sums-strip{
+    display:flex;gap:18px;flex-wrap:wrap;margin-top:42px;
+    animation:rise .9s .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sum-chip{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:14px 22px;box-shadow:var(--shadow);min-width:190px;
+  }
+  .sum-chip .t{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--moss);text-transform:uppercase}
+  .sum-chip .v{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--pine);margin-top:2px}
+  .sum-chip .d{font-size:14px;color:#6b7c6e}
+  .cohort-note{margin-top:18px;font-size:15px;color:#6b7c6e;font-style:italic;
+    animation:rise .9s .6s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+  /* ---------- sections ---------- */
+  section{padding:78px 8vw;border-bottom:1px solid var(--line);position:relative}
+  section:nth-of-type(even){background:linear-gradient(180deg,var(--paper-deep),var(--paper))}
+  .sec-head{display:flex;align-items:baseline;gap:26px;margin-bottom:14px}
+  .sec-num{
+    font-family:var(--serif);font-size:clamp(72px,8vw,118px);font-weight:700;line-height:.8;
+    color:transparent;-webkit-text-stroke:1.6px var(--gold);flex-shrink:0;
+  }
+  .sec-head h2{
+    font-family:var(--serif);font-weight:700;color:var(--pine);
+    font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.01em;
+  }
+  .lede{max-width:68ch;font-size:20.5px;color:#3d5247;margin:14px 0 8px}
+  .lede b{color:var(--sienna)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;gap:20px;margin-top:34px}
+  .cards.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:24px 26px;box-shadow:var(--shadow);
+  }
+  .card h3{font-family:var(--serif);font-size:24px;color:var(--pine);margin-bottom:6px}
+  .card .tag{
+    display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:#fff;background:var(--moss);
+    border-radius:99px;padding:3px 12px;margin-bottom:12px;
+  }
+  .card p{font-size:16.5px;color:#4a5e52}
+  .rate{font-family:var(--serif);font-size:30px;color:var(--sienna);font-weight:700}
+  .rate small{font-family:var(--sans);font-size:14px;color:#6b7c6e;font-weight:400}
+
+  .callout{
+    margin-top:30px;border-left:5px solid var(--gold);
+    background:linear-gradient(90deg,rgba(168,134,47,.10),transparent 70%);
+    padding:18px 24px;border-radius:0 12px 12px 0;max-width:80ch;font-size:17.5px;
+  }
+  .callout b{color:var(--pine)}
+  .callout.warn{border-left-color:var(--sienna);background:linear-gradient(90deg,rgba(194,87,31,.10),transparent 70%)}
+
+  /* ---------- calculators ---------- */
+  .calc{
+    margin-top:40px;background:var(--pine);color:#ece5d2;border-radius:22px;
+    padding:34px 36px;box-shadow:0 30px 60px -30px rgba(20,48,43,.55);
+    border:1px solid #0d231f;
+  }
+  .calc .calc-kicker{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;
+    color:#e9c46a;display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  }
+  .calc .calc-kicker::before{content:"";width:26px;height:2px;background:#e9c46a;display:inline-block}
+  .calc h3{font-family:var(--serif);font-size:30px;color:#fff;margin-bottom:20px}
+  .calc label{display:block;font-size:15px;letter-spacing:.03em;color:#bcd0c3;margin-bottom:7px}
+  .calc .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
+  .field{flex:1;min-width:220px}
+  input[type=number]{
+    width:100%;background:#0e2722;color:#fff;border:1.5px solid #3b5f53;border-radius:10px;
+    font-family:var(--mono);font-size:24px;padding:10px 14px;outline:none;
+  }
+  input[type=number]:focus{border-color:#e9c46a}
+  input[type=range]{
+    width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;
+    background:#3b5f53;outline:none;margin:14px 0 4px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#e9c46a;border:3px solid var(--pine);box-shadow:0 0 0 2px #e9c46a;cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:22px;height:22px;border-radius:50%;background:#e9c46a;border:3px solid var(--pine);
+    box-shadow:0 0 0 2px #e9c46a;cursor:pointer;
+  }
+  .slider-val{font-family:var(--mono);font-size:22px;color:#e9c46a}
+  .examples{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .examples button, .seg button{
+    background:transparent;border:1.5px solid #4d7163;color:#cfe2d6;border-radius:99px;
+    font-family:var(--sans);font-size:14.5px;padding:7px 16px;cursor:pointer;letter-spacing:.02em;
+  }
+  .examples button:hover{border-color:#e9c46a;color:#fff}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button.active{background:#e9c46a;color:var(--pine);border-color:#e9c46a;font-weight:700}
+  label.switch{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;margin-top:8px}
+  .switch input{display:none}
+  .switch .track{
+    display:inline-block;width:54px;height:28px;border-radius:99px;background:#3b5f53;
+    position:relative;transition:.2s;flex-shrink:0;
+  }
+  .switch .track::after{
+    content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+    background:#ece5d2;transition:.2s;
+  }
+  .switch input:checked + .track{background:#e9c46a}
+  .switch input:checked + .track::after{transform:translateX(26px);background:var(--pine)}
+
+  .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:30px}
+  .res{
+    background:#0e2722;border:1px solid #2c4f45;border-radius:14px;padding:18px 20px;
+  }
+  .res .l{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#8fb3a2}
+  .res .v{font-family:var(--serif);font-size:36px;font-weight:700;color:#fff;margin-top:4px;line-height:1.05}
+  .res .v.gold{color:#e9c46a}
+  .res .v.sienna{color:#f0915d}
+  .res .s{font-size:14px;color:#9db8aa;margin-top:6px}
+  .badge{
+    display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.1em;border-radius:8px;
+    padding:5px 13px;margin-top:8px;border:1.5px solid;
+  }
+  .flow-note{margin-top:22px;font-size:16px;color:#bcd0c3;border-top:1px dashed #3b5f53;padding-top:16px}
+  .flow-note b{color:#e9c46a}
+  .est-tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:#8fb3a2;text-transform:uppercase}
+
+  /* RA fill bar */
+  .fillbar{margin-top:26px}
+  .fillbar .bar{
+    height:46px;border-radius:10px;background:#0e2722;border:1px solid #2c4f45;
+    position:relative;overflow:hidden;
+  }
+  .fillbar .seg-sa,.fillbar .seg-oa{
+    position:absolute;top:0;bottom:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .fillbar .seg-sa{left:0;background:repeating-linear-gradient(135deg,#2e6e5e,#2e6e5e 8px,#357e6c 8px,#357e6c 16px)}
+  .fillbar .seg-oa{background:repeating-linear-gradient(135deg,#a8862f,#a8862f 8px,#b8953a 8px,#b8953a 16px)}
+  .fillbar .marker{position:absolute;top:-8px;bottom:-8px;width:2px;background:#f0915d}
+  .fillbar .marker span{
+    position:absolute;top:-22px;left:-20px;font-family:var(--mono);font-size:11.5px;color:#f0915d;white-space:nowrap}
+  .fillbar .legend{display:flex;gap:22px;margin-top:30px;font-size:14px;color:#bcd0c3;flex-wrap:wrap}
+  .fillbar .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+
+  /* chart */
+  .chartwrap{background:#0e2722;border:1px solid #2c4f45;border-radius:16px;padding:20px 18px 10px;margin-top:28px}
+  .chartwrap svg{width:100%;height:auto;display:block}
+  .legend2{display:flex;gap:24px;flex-wrap:wrap;padding:10px 8px 8px;font-size:14.5px;color:#bcd0c3}
+  .legend2 i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:8px;vertical-align:3px}
+
+  /* pool diagram */
+  .pool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:34px}
+  .pool-step{
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);
+    position:relative;
+  }
+  .pool-step .n{
+    font-family:var(--serif);font-size:46px;font-weight:700;color:transparent;
+    -webkit-text-stroke:1.3px var(--sienna);line-height:1;
+  }
+  .pool-step h4{font-family:var(--serif);font-size:21px;color:var(--pine);margin:10px 0 6px}
+  .pool-step p{font-size:15.5px;color:#4a5e52}
+
+  table.compare{width:100%;border-collapse:collapse;margin-top:30px;background:var(--card);
+    border:1.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);font-size:16.5px}
+  table.compare th{
+    background:var(--pine);color:#ece5d2;font-family:var(--serif);font-size:18px;font-weight:700;
+    text-align:left;padding:14px 18px;letter-spacing:.02em}
+  table.compare td{padding:13px 18px;border-top:1px solid var(--line);vertical-align:top;color:#3d5247}
+  table.compare td:first-child{font-weight:700;color:var(--pine);white-space:nowrap}
+
+  /* timeline */
+  .timeline{margin-top:46px;position:relative;padding:30px 0 6px}
+  .timeline .rail{position:absolute;left:0;right:0;top:58px;height:3px;background:var(--line)}
+  .timeline .stops{display:flex;justify-content:space-between;position:relative}
+  .stop{text-align:center;flex:1}
+  .stop .dot{
+    width:18px;height:18px;border-radius:50%;background:var(--sienna);border:4px solid var(--paper);
+    box-shadow:0 0 0 2px var(--sienna);margin:0 auto 12px;position:relative;top:1px}
+  .stop .age{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--pine)}
+  .stop .what{font-size:14.5px;color:#6b7c6e;max-width:21ch;margin:4px auto 0}
+
+  footer{padding:60px 8vw 80px;background:var(--pine);color:#bcd0c3;font-size:15px}
+  footer h4{font-family:var(--serif);color:#e9c46a;font-size:20px;margin-bottom:12px}
+  footer p{max-width:90ch;margin-bottom:10px}
+  footer a{color:#e9c46a}
+  footer .src{font-family:var(--mono);font-size:13px;color:#8fb3a2}
+
+  @media (max-width:760px){
+    body{font-size:17px;overflow-x:hidden}
+    header{padding:56px 6vw 48px}
+    header .giant{font-size:200px;right:-30px;top:-26px;-webkit-text-stroke-width:1.5px;opacity:.7}
+    header .sub{font-size:18.5px}
+    .sum-chip{min-width:140px;flex:1;padding:12px 16px}
+    .sum-chip .v{font-size:26px}
+    section{padding:48px 6vw}
+    .sec-head{gap:16px;flex-direction:column;align-items:flex-start;margin-bottom:10px}
+    .sec-num{font-size:64px;-webkit-text-stroke-width:1.2px}
+    .lede{font-size:18.5px}
+    .calc{padding:24px 18px;border-radius:18px}
+    .calc h3{font-size:25px}
+    .row{gap:18px}
+    .results{grid-template-columns:1fr 1fr;gap:12px}
+    .res{padding:14px 14px}
+    .res .v{font-size:26px}
+    /* nav: one swipeable row instead of a tall wrapped block */
+    nav{padding:10px 14px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+        scrollbar-width:none;gap:4px}
+    nav::-webkit-scrollbar{display:none}
+    nav .brand{margin-right:8px}
+    /* timeline: vertical on phones */
+    .timeline{padding:10px 0 0;margin-top:34px}
+    .timeline .rail{left:8px;right:auto;top:6px;bottom:6px;width:3px;height:auto}
+    .timeline .stops{flex-direction:column;gap:24px}
+    .stop{display:flex;text-align:left;gap:16px;align-items:flex-start}
+    .stop .dot{margin:7px 0 0;top:0;flex-shrink:0}
+    .stop .age{font-size:24px;line-height:1.1}
+    .stop .what{margin:2px 0 0;max-width:none}
+    /* comparison table: swipe sideways instead of squashing */
+    table.compare{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    table.compare th,table.compare td{min-width:150px}
+    table.compare td:first-child,table.compare th:first-child{min-width:110px}
+    .fillbar .legend{gap:12px;margin-top:24px}
+    .chartwrap{padding:14px 8px 6px}
+    .flow-note{font-size:15px}
+    footer{padding:48px 6vw 64px}
+  }
+  @media (max-width:420px){
+    .results{grid-template-columns:1fr}
+    header .giant{font-size:150px}
+  }
+  @media print{ nav{position:static} .calc{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">YOUR CPF AT <b>55</b></span>
+  <a href="#s1"><span class="n">01</span>Three accounts</a>
+  <a href="#s2"><span class="n">02</span>Age 55</a>
+  <a href="#s3"><span class="n">03</span>Below the sums</a>
+  <a href="#s4"><span class="n">04</span>Age 65</a>
+  <a href="#s5"><span class="n">05</span>Withdraw vs keep</a>
+  <a href="#s6"><span class="n">06</span>The common pool</a>
+</nav>
+
+<header>
+  <div class="giant">55</div>
+  <div class="kicker">Singapore CPF · A Plain-English Guide · 2026 Figures</div>
+  <h1>What <em>really</em> happens to your CPF at 55</h1>
+  <p class="sub">The birthday when your CPF quietly reorganises itself — a new account appears,
+    one closes forever, and a set of choices opens up. Here's the whole story, with live
+    calculators so you can try your own numbers.</p>
+  <div class="sums-strip">
+    <div class="sum-chip"><div class="t">Basic · BRS</div><div class="v">$110,200</div><div class="d">if you pledge a property</div></div>
+    <div class="sum-chip"><div class="t">Full · FRS</div><div class="v">$220,400</div><div class="d">the default set-aside</div></div>
+    <div class="sum-chip"><div class="t">Enhanced · ERS</div><div class="v">$440,800</div><div class="d">optional top-up ceiling</div></div>
+  </div>
+  <p class="cohort-note">Figures for members turning 55 in 2026 (verified on cpf.gov.sg, June 2026).
+    Your cohort's sums are locked in the year you turn 55 — they don't chase you upward afterwards.</p>
+
+  <div class="timeline">
+    <div class="rail"></div>
+    <div class="stops">
+      <div class="stop"><div class="dot"></div><div class="age">55</div><div class="what">Retirement Account created · SA closed · first withdrawal window</div></div>
+      <div class="stop"><div class="dot"></div><div class="age">55–65</div><div class="what">Money grows at 4–6% · top-ups · housing refunds</div></div>
+      <div class="stop"><div class="dot"></div><div class="age">65</div><div class="what">Payout window opens — apply, pick a plan</div></div>
+      <div class="stop"><div class="dot"></div><div class="age">70</div><div class="what">Payouts auto-start at the maximum rate</div></div>
+      <div class="stop"><div class="dot"></div><div class="age">For life</div><div class="what">CPF LIFE pays monthly, however long you live</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================ 01 ================= -->
+<section id="s1">
+  <div class="sec-head"><div class="sec-num">01</div><h2>Before 55 — your three accounts</h2></div>
+  <p class="lede">Every working year, your CPF contributions are split across three accounts,
+    each with its own job and its own interest rate.</p>
+  <div class="cards three">
+    <div class="card">
+      <span class="tag">OA</span>
+      <h3>Ordinary Account</h3>
+      <div class="rate">2.5% <small>per year (floor)</small></div>
+      <p>The flexible one — housing, approved investments, education. Most people's OA is
+        living inside their flat.</p>
+    </div>
+    <div class="card">
+      <span class="tag">SA</span>
+      <h3>Special Account</h3>
+      <div class="rate">4% <small>per year (floor)</small></div>
+      <p>The retirement engine. Higher interest, harder to touch. Remember this one —
+        it has an appointment with destiny at 55.</p>
+    </div>
+    <div class="card">
+      <span class="tag">MA</span>
+      <h3>MediSave Account</h3>
+      <div class="rate">4% <small>per year (floor)</small></div>
+      <p>Healthcare only — hospital bills, MediShield Life premiums. Completely untouched
+        by everything on this page.</p>
+    </div>
+  </div>
+  <div class="callout"><b>Bonus interest, quietly compounding:</b> the first $60,000 of your combined
+    balances earns extra interest — and from age 55, it gets better still: <b>an extra 2% on the first
+    $30,000 and an extra 1% on the next $30,000</b>, so your first $30,000 earns up to <b>6% a year</b>.</div>
+</section>
+
+<!-- ================ 02 ================= -->
+<section id="s2">
+  <div class="sec-head"><div class="sec-num">02</div><h2>Your 55th birthday — the great reshuffle</h2></div>
+  <p class="lede">On the day itself, CPF Board creates a fourth account — the
+    <b>Retirement Account (RA)</b> — and fills it, automatically, in a strict order:
+    <b>Special Account first, then Ordinary Account</b>, until it holds your Full Retirement Sum
+    of $220,400. Then your SA is <b>closed forever</b>. Whatever doesn't go into the RA lands in
+    your OA — and money in the OA above the FRS is yours to withdraw, anytime, in any amount.</p>
+  <div class="callout warn"><b>If your savings don't reach the FRS:</b> nothing bad happens.
+    Almost everything goes into the RA, but <b>up to $5,000 stays withdrawable</b> — guaranteed,
+    for everyone. Nobody bills you for the shortfall. (More in section 03.)</div>
+
+  <div class="calc" id="calc1">
+    <div class="calc-kicker">Calculator No. 1</div>
+    <h3>What happens to <i>my</i> money at 55?</h3>
+    <div class="row">
+      <div class="field">
+        <label>Ordinary Account balance at 55 ($)</label>
+        <input type="number" id="c1-oa" value="300000" min="0" max="2000000" step="1000">
+      </div>
+      <div class="field">
+        <label>Special Account balance at 55 ($)</label>
+        <input type="number" id="c1-sa" value="150000" min="0" max="2000000" step="1000">
+      </div>
+      <div class="field">
+        <label>Property option</label>
+        <label class="switch"><input type="checkbox" id="c1-prop">
+          <span class="track"></span><span>I own a property (lease to age 95) and would pledge it</span></label>
+      </div>
+    </div>
+    <div class="examples">
+      <button data-oa="300000" data-sa="150000">Example: Mr Tan (300k / 150k)</button>
+      <button data-oa="40000" data-sa="30000">Example: Mdm Lim (40k / 30k)</button>
+      <button data-oa="80000" data-sa="90000">Mid-way (80k / 90k)</button>
+    </div>
+
+    <div class="fillbar">
+      <label>How your Retirement Account gets filled (target: FRS $220,400)</label>
+      <div class="bar">
+        <div class="seg-sa" id="c1-barsa"></div>
+        <div class="seg-oa" id="c1-baroa"></div>
+        <div class="marker" id="c1-brsmark"><span>BRS $110,200</span></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2e6e5e"></i>From Special Account (goes first)</span>
+        <span><i style="background:#a8862f"></i>From Ordinary Account (tops up the rest)</span>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res"><div class="l">Retirement Account formed</div><div class="v" id="c1-ra">—</div>
+        <div class="s" id="c1-tier">—</div></div>
+      <div class="res"><div class="l">Cash you may withdraw now</div><div class="v gold" id="c1-cash">—</div>
+        <div class="s" id="c1-cashnote">—</div></div>
+      <div class="res"><div class="l">Extra unlocked if property pledged</div><div class="v sienna" id="c1-propx">—</div>
+        <div class="s" id="c1-propnote">—</div></div>
+      <div class="res"><div class="l">Est. monthly payout from 65 <span class="est-tag">est.</span></div>
+        <div class="v" id="c1-payout">—</div><div class="s" id="c1-payoutnote">CPF LIFE Standard Plan, estimate</div></div>
+    </div>
+    <div class="flow-note" id="c1-story">—</div>
+  </div>
+</section>
+
+<!-- ================ 03 ================= -->
+<section id="s3">
+  <div class="sec-head"><div class="sec-num">03</div><h2>Below the sums? It's a target, not a toll gate</h2></div>
+  <p class="lede">BRS, FRS and ERS are like fare tiers, not entry tickets. Falling short at 55 means a
+    <b>smaller payout later</b> — never a penalty, a debt, or a forced top-up. And between 55 and 65,
+    five levers can close the gap:</p>
+  <div class="cards three">
+    <div class="card"><h3>① Interest alone</h3><p>4–6% per year, compounding for a decade.
+      $65,000 left untouched at 55 grows to roughly <b>$95,000–100,000</b> by 65 — without lifting a finger.</p></div>
+    <div class="card"><h3>② Keep working</h3><p>CPF contributions don't stop at 55. Part of every
+      paycheck keeps flowing into your RA until you reach your cohort's FRS.</p></div>
+    <div class="card"><h3>③ Housing money comes home</h3><p>Sell a property and the CPF you used
+      (plus its accrued interest) refunds into your RA first. Many people are only "CPF-poor"
+      because the money is sitting in their flat.</p></div>
+    <div class="card"><h3>④ Top-ups (RSTU)</h3><p>You or family can top up your RA in cash or by CPF
+      transfer — with tax relief for the giver of up to $8,000 a year (plus $8,000 more for topping up
+      loved ones).</p></div>
+    <div class="card"><h3>⑤ Government matching (MRSS)</h3><p>Below the BRS? The Matched Retirement
+      Savings Scheme matches cash top-ups <b>dollar-for-dollar up to $2,000 a year</b>
+      (lifetime cap $20,000). A guaranteed 100% return — the single best deal on this page.</p></div>
+    <div class="card"><h3>The one real restriction</h3><p>Less withdrawal flexibility: only the $5,000 is
+      free cash at 55, and later CPF inflows (like housing refunds) are locked toward the RA first
+      until your cohort FRS is met.</p></div>
+  </div>
+</section>
+
+<!-- ================ 04 ================= -->
+<section id="s4">
+  <div class="sec-head"><div class="sec-num">04</div><h2>Age 65 — the payout window opens</h2></div>
+  <p class="lede">Payouts <b>don't start by themselves at 65</b> — you apply when ready (they auto-start
+    at 70 if you never do). With at least $60,000 in your RA you're on <b>CPF LIFE</b>: your savings buy a
+    monthly income that lasts <b>as long as you live</b>. Two choices to make — when to start, and which plan.</p>
+
+  <table class="compare">
+    <tr><th>Plan</th><th>Monthly payout</th><th>Left for family</th><th>Chooses it</th></tr>
+    <tr><td>Standard</td><td>Highest, flat for life</td><td>Smallest</td><td>"Maximise my income now" — the default</td></tr>
+    <tr><td>Escalating</td><td>Starts ~20% lower, rises 2% every year, forever</td><td>Smallest</td><td>"I'm worried about inflation / I'll live long"</td></tr>
+    <tr><td>Basic</td><td>~10% lower, and steps down further around age 90</td><td>Largest</td><td>"Leaving money to my children comes first"</td></tr>
+  </table>
+  <div class="callout"><b>Deferring pays:</b> each year you wait between 65 and 70 adds up to
+    <b>7%</b> to your monthly payout, permanently — about a third more if you start at 70.
+    There's no back-pay for skipped years, so defer only if you're still earning.</div>
+
+  <div class="calc" id="calc2">
+    <div class="calc-kicker">Calculator No. 2</div>
+    <h3>CPF LIFE payout estimator</h3>
+    <div class="row">
+      <div class="field" style="flex:2">
+        <label>Amount set aside in your RA at 55</label>
+        <input type="range" id="c2-ra" min="20800" max="440800" step="200" value="220400">
+        <div class="slider-val" id="c2-raval">$220,400</div>
+      </div>
+      <div class="field">
+        <label>Start payouts at age</label>
+        <input type="range" id="c2-age" min="65" max="70" step="1" value="65">
+        <div class="slider-val" id="c2-ageval">65</div>
+      </div>
+      <div class="field" style="flex:1.6">
+        <label>Plan</label>
+        <div class="seg" id="c2-plan">
+          <button data-p="standard" class="active">Standard</button>
+          <button data-p="escalating">Escalating</button>
+          <button data-p="basic">Basic</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res"><div class="l">Est. monthly payout at start <span class="est-tag">est.</span></div>
+        <div class="v gold" id="c2-pay">—</div><div class="s" id="c2-paynote">—</div></div>
+      <div class="res"><div class="l">Tier reached</div><div class="v" id="c2-tier">—</div>
+        <div class="s" id="c2-tiernote">—</div></div>
+      <div class="res"><div class="l">Plan behaviour</div><div class="v" id="c2-behave" style="font-size:24px">—</div>
+        <div class="s" id="c2-behavenote">—</div></div>
+    </div>
+
+    <div class="chartwrap">
+      <svg id="c2-chart" viewBox="0 0 760 400" role="img" aria-label="Estimated monthly payout by age for the three CPF LIFE plans"></svg>
+      <div class="legend2">
+        <span><i style="background:#e9c46a"></i>Standard — flat</span>
+        <span><i style="background:#7fd4b4"></i>Escalating — +2% each year</span>
+        <span><i style="background:#f0915d"></i>Basic — lower, steps down ~90</span>
+      </div>
+    </div>
+    <div class="flow-note">Estimates calibrated to official cpf.gov.sg published figures for the 2026 cohort
+      (BRS ≈ $950/mo · FRS ≈ $1,780/mo · ERS ≈ $3,300/mo from 65, Standard Plan). Actual payouts depend on
+      interest rates, sex and exact birthdate — use the official CPF estimator for your personal figure.</div>
+  </div>
+</section>
+
+<!-- ================ 05 ================= -->
+<section id="s5">
+  <div class="sec-head"><div class="sec-num">05</div><h2>Withdraw, or leave it in?</h2></div>
+  <p class="lede">At 65 a second window opens: you may withdraw <b>up to 20% of your RA</b> (less the
+    $5,000 already available since 55). It's not use-it-or-lose-it — but every dollar taken out shrinks
+    your monthly income <b>for life</b>. Here's the trade, made visible:</p>
+
+  <div class="calc" id="calc3">
+    <div class="calc-kicker">Calculator No. 3</div>
+    <h3>The lump-sum trade-off</h3>
+    <div class="row">
+      <div class="field" style="flex:1.6">
+        <label>Your RA balance at 65</label>
+        <input type="range" id="c3-ra" min="60000" max="600000" step="5000" value="330000">
+        <div class="slider-val" id="c3-raval">$330,000</div>
+      </div>
+      <div class="field" style="flex:1.6">
+        <label>Lump sum you withdraw at 65</label>
+        <input type="range" id="c3-w" min="0" max="66000" step="1000" value="0">
+        <div class="slider-val" id="c3-wval">$0</div>
+      </div>
+    </div>
+    <div class="results">
+      <div class="res"><div class="l">Cash in hand now</div><div class="v gold" id="c3-cash">—</div>
+        <div class="s" id="c3-cap">—</div></div>
+      <div class="res"><div class="l">Monthly payout if you keep it all <span class="est-tag">est.</span></div>
+        <div class="v" id="c3-before">—</div><div class="s">CPF LIFE Standard, from 65</div></div>
+      <div class="res"><div class="l">Monthly payout after withdrawing <span class="est-tag">est.</span></div>
+        <div class="v sienna" id="c3-after">—</div><div class="s" id="c3-loss">—</div></div>
+      <div class="res"><div class="l">Income given up by age 85</div><div class="v" id="c3-life">—</div>
+        <div class="s">20 years of the reduced amount</div></div>
+    </div>
+    <div class="flow-note">Rule of thumb made official-ish: every <b>$10,000</b> withdrawn costs roughly
+      <b>$54 a month, for life</b>. The money left inside also keeps earning 4–6% — better than most
+      fixed deposits, which is why many people deliberately leave it untouched.</div>
+  </div>
+</section>
+
+<!-- ================ 06 ================= -->
+<section id="s6">
+  <div class="sec-head"><div class="sec-num">06</div><h2>The common pool — the engine room</h2></div>
+  <p class="lede">How can payouts last to 100+ when your own money would run dry? Because CPF LIFE
+    pools <b>longevity risk</b>. The deal: <b>everyone gives up the interest</b> their premium earns;
+    in exchange, <b>nobody ever outlives their income</b>.</p>
+
+  <div class="pool-grid">
+    <div class="pool-step"><div class="n">1</div><h4>You pay a premium</h4>
+      <p>Your RA savings transfer into the Lifelong Income Fund — the common pool — when payouts begin.</p></div>
+    <div class="pool-step"><div class="n">2</div><h4>Early payouts are your own money</h4>
+      <p>Roughly your first 15–20 payout years are your own premium coming back to you, month by month.</p></div>
+    <div class="pool-step"><div class="n">3</div><h4>The interest feeds the pool</h4>
+      <p>The 4–6% your premium earns is credited to the pool collectively — that interest is the fuel
+      for everyone's lifelong guarantee.</p></div>
+    <div class="pool-step"><div class="n">4</div><h4>Live long, and the pool pays you</h4>
+      <p>Once your own premium is used up, your payout doesn't change — the pool carries you,
+      sustained partly by members who passed on earlier.</p></div>
+    <div class="pool-step"><div class="n">5</div><h4>Pass on early? Family gets the rest</h4>
+      <p>Bequest = premium paid − payouts received. Your principal is never lost; only the interest
+      stays behind in the pool.</p></div>
+    <div class="pool-step"><div class="n">6</div><h4>Government-guaranteed</h4>
+      <p>Payouts are backed by the Singapore Government — not dependent on pool performance like a
+      private insurer. Make a CPF nomination so the bequest reaches your family directly.</p></div>
+  </div>
+
+  <div class="calc" id="calc4">
+    <div class="calc-kicker">The bequest question</div>
+    <h3>"What if I don't live long?"</h3>
+    <div class="row">
+      <div class="field" style="flex:1.6">
+        <label>Premium (RA at 65 going into CPF LIFE)</label>
+        <input type="range" id="c4-ra" min="60000" max="600000" step="5000" value="330000">
+        <div class="slider-val" id="c4-raval">$330,000</div>
+      </div>
+      <div class="field" style="flex:1.6">
+        <label>If you pass away at age…</label>
+        <input type="range" id="c4-age" min="66" max="100" step="1" value="80">
+        <div class="slider-val" id="c4-ageval">80</div>
+      </div>
+    </div>
+    <div class="results">
+      <div class="res"><div class="l">Payouts received by then <span class="est-tag">est.</span></div>
+        <div class="v" id="c4-got">—</div><div class="s" id="c4-gotnote">—</div></div>
+      <div class="res"><div class="l">Bequest to your family <span class="est-tag">est.</span></div>
+        <div class="v gold" id="c4-beq">—</div><div class="s">premium minus payouts received — never below zero</div></div>
+      <div class="res"><div class="l">Premium fully repaid by age</div><div class="v sienna" id="c4-even">—</div>
+        <div class="s">live past this and the pool is paying you</div></div>
+    </div>
+    <div class="flow-note" id="c4-story">—</div>
+  </div>
+</section>
+
+<footer>
+  <h4>The fine print (worth reading once)</h4>
+  <p>Everything on this page is a simplified, educational walkthrough using figures for members turning 55
+    in <b>2026</b> — BRS $110,200, FRS $220,400, ERS $440,800 — verified against cpf.gov.sg in June 2026.
+    All payout and bequest numbers are <b>estimates</b> calibrated to CPF Board's published examples
+    (CPF LIFE Standard Plan, 4% interest); your personal figures depend on your exact age, sex,
+    balances and prevailing rates.</p>
+  <p>This is <b>not financial advice</b>. For decisions, use the official
+    <a href="https://www.cpf.gov.sg/member/tools-and-services/calculators/monthly-payout-estimator">CPF monthly payout estimator</a>
+    and your own Retirement Dashboard at cpf.gov.sg.</p>
+  <p class="src">Sources: cpf.gov.sg — retirement sums · reaching age 55 · CPF LIFE · interest rates (Jul–Sep 2026).
+    Page works fully offline; no data leaves this computer.</p>
+</footer>
+
+<script>
+"use strict";
+/* ----- 2026 cohort constants (verified cpf.gov.sg, June 2026) ----- */
+const BRS = 110200, FRS = 220400, ERS = 440800;
+/* Official calibration points: set aside at 55 -> est. monthly payout from 65 (Standard) */
+const CAL = [[0,0],[BRS,950],[FRS,1780],[ERS,3300]];
+/* Marginal annuity value at 65: ~$54/month per $10,000 of RA at 65 */
+const RATE65 = 0.0054;
+const DEFER = 0.07;            /* up to +7% per deferred year */
+const ESC_START = 0.80, ESC_GROW = 1.02, BASIC_FACTOR = 0.90;
+
+const $ = id => document.getElementById(id);
+const fmt = n => "$" + Math.round(n).toLocaleString("en-SG");
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+
+/* payout from "set aside at 55" via piecewise-linear interpolation of official points */
+function estPayout55(p){
+  p = clamp(p, 0, ERS*1.0);
+  for (let i=1;i<CAL.length;i++){
+    if (p <= CAL[i][0]){
+      const [x0,y0]=CAL[i-1],[x1,y1]=CAL[i];
+      return y0 + (p-x0)*(y1-y0)/(x1-x0);
+    }
+  }
+  return CAL[CAL.length-1][1];
+}
+
+/* ============ Calculator 1 — age 55 reshuffle ============ */
+function calc1(){
+  const oa = clamp(+$("c1-oa").value||0, 0, 2e6);
+  const sa = clamp(+$("c1-sa").value||0, 0, 2e6);
+  const prop = $("c1-prop").checked;
+  const total = oa+sa;
+
+  let ra, cash;
+  if (total > FRS){ ra = FRS; cash = total - FRS; }
+  else { cash = Math.min(total, 5000); ra = total - cash; }
+
+  const saToRA = Math.min(sa, ra);
+  const oaToRA = ra - saToRA;
+  const propX  = prop ? Math.max(0, ra - BRS) : 0;
+
+  /* fill bar (width as % of FRS) */
+  $("c1-barsa").style.width = (saToRA/FRS*100) + "%";
+  $("c1-baroa").style.left  = (saToRA/FRS*100) + "%";
+  $("c1-baroa").style.width = (oaToRA/FRS*100) + "%";
+  $("c1-brsmark").style.left = (BRS/FRS*100) + "%";
+
+  $("c1-ra").textContent = fmt(ra);
+  let tier, tcol;
+  if (total >= FRS){ tier = "Full Retirement Sum met ✓"; tcol="#7fd4b4"; }
+  else if (total >= BRS){ tier = "Between Basic and Full"; tcol="#e9c46a"; }
+  else { tier = "Below Basic Retirement Sum"; tcol="#f0915d"; }
+  $("c1-tier").innerHTML = `<span class="badge" style="color:${tcol};border-color:${tcol}">${tier}</span>`;
+
+  $("c1-cash").textContent = fmt(cash);
+  $("c1-cashnote").textContent = total > FRS
+    ? "everything above the FRS — withdraw anytime, any amount, no deadline"
+    : "the guaranteed $5,000 floor (or all of it, if you have less)";
+
+  $("c1-propx").textContent = prop ? fmt(propX) : "—";
+  $("c1-propnote").textContent = prop
+    ? (propX>0 ? "RA above the BRS, unlockable by pledging your property"
+               : "your RA is at or below the BRS — nothing extra to unlock")
+    : "toggle the property switch to see";
+
+  const effRA = prop ? ra - propX : ra;
+  $("c1-payout").textContent = "≈ " + fmt(estPayout55(effRA)) + "/mo";
+  $("c1-payoutnote").textContent = prop && propX>0
+    ? "based on keeping only the BRS after pledging"
+    : "CPF LIFE Standard Plan, from 65 (estimate)";
+
+  let story;
+  if (total > FRS){
+    story = `Your SA contributes <b>${fmt(saToRA)}</b>${oaToRA>0?` and your OA tops up <b>${fmt(oaToRA)}</b>`:""}
+      to fill the RA to the FRS. Your SA then closes; the remaining <b>${fmt(cash)}</b> sits in your OA,
+      withdrawable whenever you like — or use up to <b>${fmt(Math.min(cash, ERS-FRS))}</b> of it to top up
+      toward the ERS (${fmt(ERS)}) for a bigger payout.`;
+  } else {
+    const gap = FRS - total;
+    story = `All of your SA (<b>${fmt(saToRA)}</b>)${oaToRA>0?` and <b>${fmt(oaToRA)}</b> of your OA`:""}
+      move into the RA; <b>${fmt(cash)}</b> stays withdrawable. You're <b>${fmt(gap)}</b> short of the FRS —
+      no penalty, and section 03's five levers (interest, work, housing refunds, top-ups, MRSS matching)
+      all chip away at that gap between now and 65.`;
+  }
+  $("c1-story").innerHTML = story;
+}
+["c1-oa","c1-sa"].forEach(id => $(id).addEventListener("input", calc1));
+$("c1-prop").addEventListener("change", calc1);
+document.querySelectorAll("#calc1 .examples button").forEach(b=>{
+  b.addEventListener("click", ()=>{ $("c1-oa").value=b.dataset.oa; $("c1-sa").value=b.dataset.sa; calc1(); });
+});
+
+/* ============ Calculator 2 — CPF LIFE estimator ============ */
+let c2plan = "standard";
+
+function planSeries(base, startAge, plan){
+  /* returns [[age, monthly], ...] from startAge to 95 */
+  const pts = [];
+  for (let a=startAge; a<=95; a++){
+    let m;
+    if (plan==="standard") m = base;
+    else if (plan==="escalating") m = base*ESC_START*Math.pow(ESC_GROW, a-startAge);
+    else { /* basic: lower flat, illustrative step-down from 90 */
+      m = base*BASIC_FACTOR;
+      if (a>=90) m *= Math.pow(0.93, a-89);
+    }
+    pts.push([a,m]);
+  }
+  return pts;
+}
+
+function calc2(){
+  const ra  = +$("c2-ra").value;
+  const age = +$("c2-age").value;
+  $("c2-raval").textContent = fmt(ra);
+  $("c2-ageval").textContent = age;
+
+  const base = estPayout55(ra) * (1 + DEFER*(age-65));
+  const series = { standard: planSeries(base,age,"standard"),
+                   escalating: planSeries(base,age,"escalating"),
+                   basic: planSeries(base,age,"basic") };
+  const startPay = series[c2plan][0][1];
+
+  $("c2-pay").textContent = "≈ " + fmt(startPay) + "/mo";
+  $("c2-paynote").textContent = age>65
+    ? `includes ~+${Math.round(DEFER*(age-65)*100)}% for deferring to ${age}`
+    : "starting at 65, no deferral bonus";
+
+  let tier, note;
+  if (ra >= ERS-1){ tier="ERS"; note="the top-up ceiling — maximum payout tier"; }
+  else if (ra >= FRS){ tier="FRS+"; note="full sum set aside" + (ra<ERS?` — topping up to ERS could lift this to ≈ ${fmt(estPayout55(ERS)*(1+DEFER*(age-65)))}/mo`:""); }
+  else if (ra >= BRS){ tier="BRS+"; note="between Basic and Full"; }
+  else { tier="Below BRS"; note="payouts scale down proportionally — see section 03 for the catch-up levers"; }
+  $("c2-tier").textContent = tier;
+  $("c2-tiernote").textContent = note;
+
+  if (c2plan==="standard"){
+    $("c2-behave").textContent = "Flat for life";
+    $("c2-behavenote").textContent = "same amount every month, however long you live";
+  } else if (c2plan==="escalating"){
+    const crossAge = age + Math.ceil(Math.log(1/ESC_START)/Math.log(ESC_GROW));
+    $("c2-behave").textContent = "Rises 2%/year";
+    $("c2-behavenote").textContent = `starts ≈20% lower; overtakes Standard around age ${crossAge}, keeps climbing`;
+  } else {
+    $("c2-behave").textContent = "Lower, larger bequest";
+    $("c2-behavenote").textContent = "≈10% below Standard; steps down around age 90 as your RA depletes";
+  }
+  drawChart(series, age);
+}
+
+function drawChart(series, startAge){
+  const svg = $("c2-chart");
+  const W=760,H=400, L=74,R=20,T=26,B=46;
+  const x0=65, x1=95;
+  let maxY = 0;
+  Object.values(series).forEach(s=>s.forEach(p=>{ if(p[1]>maxY) maxY=p[1]; }));
+  maxY = Math.max(500, Math.ceil(maxY*1.15/250)*250);
+  const X = a => L + (a-x0)/(x1-x0)*(W-L-R);
+  const Y = v => T + (1 - v/maxY)*(H-T-B);
+
+  let g = "";
+  /* y gridlines */
+  const step = maxY<=1500?250 : maxY<=3000?500 : 1000;
+  for (let v=0; v<=maxY; v+=step){
+    g += `<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#24463d" stroke-width="1"/>`;
+    g += `<text x="${L-10}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="#8fb3a2" font-family="Consolas,monospace">$${v.toLocaleString()}</text>`;
+  }
+  /* x ticks */
+  for (let a=65; a<=95; a+=5){
+    g += `<text x="${X(a)}" y="${H-16}" text-anchor="middle" font-size="14" fill="#8fb3a2" font-family="Consolas,monospace">${a}</text>`;
+  }
+  g += `<text x="${(L+W-R)/2}" y="${H-1}" text-anchor="middle" font-size="13" fill="#6f9183" font-family="Candara,sans-serif">age</text>`;
+  /* start-age marker */
+  g += `<line x1="${X(startAge)}" y1="${T}" x2="${X(startAge)}" y2="${H-B}" stroke="#e9c46a" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>`;
+  g += `<text x="${X(startAge)+6}" y="${T+14}" font-size="13" fill="#e9c46a" font-family="Consolas,monospace">start ${startAge}</text>`;
+
+  const colors = {standard:"#e9c46a", escalating:"#7fd4b4", basic:"#f0915d"};
+  for (const [name,s] of Object.entries(series)){
+    const d = s.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ");
+    const sel = name===c2plan;
+    g += `<path d="${d}" fill="none" stroke="${colors[name]}" stroke-width="${sel?5:2.5}"
+          opacity="${sel?1:.45}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  svg.innerHTML = g;
+}
+["c2-ra","c2-age"].forEach(id=>$(id).addEventListener("input", calc2));
+document.querySelectorAll("#c2-plan button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#c2-plan button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); c2plan=b.dataset.p; calc2();
+  });
+});
+
+/* ============ Calculator 3 — withdraw vs keep ============ */
+function calc3(){
+  const ra = +$("c3-ra").value;
+  const cap = Math.max(0, Math.round((ra*0.20 - 5000)/1000)*1000);
+  const w = $("c3-w");
+  w.max = cap;
+  if (+w.value > cap) w.value = cap;
+  const wd = +w.value;
+
+  $("c3-raval").textContent = fmt(ra);
+  $("c3-wval").textContent  = fmt(wd);
+  $("c3-cash").textContent  = fmt(wd);
+  $("c3-cap").textContent   = `your cap: ${fmt(cap)} (20% of RA, less the $5,000 from age 55)`;
+
+  const before = ra*RATE65, after = (ra-wd)*RATE65, loss = before-after;
+  $("c3-before").textContent = "≈ " + fmt(before) + "/mo";
+  $("c3-after").textContent  = "≈ " + fmt(after) + "/mo";
+  $("c3-loss").textContent   = wd>0 ? `−${fmt(loss)} every month, for life` : "no reduction — you kept it all";
+  $("c3-life").textContent   = wd>0 ? "≈ " + fmt(loss*12*20) : "—";
+}
+["c3-ra","c3-w"].forEach(id=>$(id).addEventListener("input", calc3));
+
+/* ============ Calculator 4 — bequest ============ */
+function calc4(){
+  const ra  = +$("c4-ra").value;
+  const age = +$("c4-age").value;
+  $("c4-raval").textContent = fmt(ra);
+  $("c4-ageval").textContent = age;
+
+  const m = ra*RATE65;
+  const got = m*12*(age-65);
+  const beq = Math.max(0, ra-got);
+  const even = 65 + ra/(12*m);
+
+  $("c4-got").textContent = fmt(got);
+  $("c4-gotnote").textContent = `${age-65} years × ≈${fmt(m)}/mo (Standard, from 65)`;
+  $("c4-beq").textContent = fmt(beq);
+  $("c4-even").textContent = "≈ " + Math.round(even);
+
+  $("c4-story").innerHTML = age < even
+    ? `At ${age}, you'd have received <b>${fmt(got)}</b> of your <b>${fmt(ra)}</b> premium back; the
+       remaining <b>${fmt(beq)}</b> goes to your family. The interest earned stays in the pool — that's
+       the price of the lifetime guarantee.`
+    : `Past age ${Math.round(even)}, your own premium is fully repaid — every payout from here
+       (<b>${fmt(m)}/mo</b>, ≈ <b>${fmt(m*12*(age-Math.round(even)))}</b> so far by ${age}) comes from the
+       common pool. Live to ${age} and you've received <b>${fmt(got)}</b> on a ${fmt(ra)} premium —
+       this is the insurance working in your favour.`;
+}
+["c4-ra","c4-age"].forEach(id=>$(id).addEventListener("input", calc4));
+
+/* initial render */
+calc1(); calc2(); calc3(); calc4();
+</script>
+</body>
+</html>
